@@ -258,8 +258,10 @@ footer {
     <h2>Votre carnet de santé numérique</h2>
     <p class="muted">Connexion sécurisée à votre espace</p>
 
-    <label for="username">Identifiant</label>
-    <input id="username" type="text" placeholder="Entrez votre identifiant">
+    <div id="nameFields" class="hidden"><label>Prénom</label><input id="regFirst"><label>Nom</label><input id="regLast"></div>
+    <label for="dial">Indicatif du pays</label><select id="dial"><option value="+226">Burkina Faso (+226)</option><option value="+225">Côte d'Ivoire (+225)</option><option value="+223">Mali (+223)</option><option value="+227">Niger (+227)</option><option value="+221">Sénégal (+221)</option><option value="+228">Togo (+228)</option><option value="+229">Bénin (+229)</option><option value="+233">Ghana (+233)</option><option value="+224">Guinée (+224)</option><option value="+234">Nigeria (+234)</option><option value="+237">Cameroun (+237)</option><option value="+241">Gabon (+241)</option><option value="+212">Maroc (+212)</option><option value="+33">France (+33)</option><option value="+32">Belgique (+32)</option><option value="+1">Canada / USA (+1)</option><option value="">Autre : tapez le + et l'indicatif</option></select>
+    <label for="username">Numéro de téléphone</label>
+    <input id="username" type="text" placeholder="70 00 00 00 (ou ancien identifiant)">
 
     <label id="emailLabel" class="hidden" for="email">E-mail (facultatif)</label>
     <input id="email" class="hidden" type="email" placeholder="Votre adresse e-mail">
@@ -287,6 +289,7 @@ footer {
     <button class="nav-button active" onclick="showPage('dashboard',this)">▦ Tableau de bord</button>
     <button class="nav-button" onclick="showPage('profile',this)">◉ Mon profil</button>
     <button class="nav-button" onclick="showPage('vitals',this)">♥ Constantes</button>
+    <button class="nav-button" onclick="showPage('vaccineplan',this); renderPlan()">✚ Calendrier vaccinal</button>
     <button class="nav-button" onclick="showPage('history',this)">▤ Antécédents</button>
     <button class="nav-button" onclick="showPage('vaccines',this)">✚ Vaccinations</button>
     <button class="nav-button" onclick="showPage('consultations',this)">▣ Consultations</button>
@@ -356,6 +359,12 @@ footer {
               <div>
                 <label for="birthDate">Date de naissance</label>
                 <input id="birthDate" name="birthDate" type="date">
+                <label>Sexe</label><select name="sex"><option value="">—</option><option>Féminin</option><option>Masculin</option></select>
+                <label>Lieu de naissance</label><input name="birth_place">
+                <label>Ville / quartier</label><input name="district">
+                <label>Maladies connues</label><input name="chronic_diseases">
+                <p id="recordNumber"></p>
+                <label>Pays</label><input name="country" list="countries"><datalist id="countries"><option>Burkina Faso<option>Côte d'Ivoire<option>Mali<option>Niger<option>Sénégal<option>Togo<option>Bénin<option>Ghana</datalist>
               </div>
 
               <div>
@@ -404,8 +413,12 @@ footer {
             <div><label>Remarque</label><input name="notes" maxlength="500"></div>
           </div><button class="primary" type="submit">Enregistrer la mesure</button></form>
         </div>
+        <div class="panel"><h2>Analyse</h2><button class="primary" type="button" onclick="analyse(this)">Analyser mes constantes</button><div id="analysis" style="white-space:pre-line"></div></div>
         <div class="panel"><h2>Historique</h2><div id="vitalsList"></div></div>
       </section>
+
+      <section id="vaccineplan" class="page hidden"><div class="panel"><h2>Mon calendrier vaccinal</h2>
+        <p class="muted">Repères pour le Burkina Faso, à confirmer au centre de santé : les âges peuvent changer.</p><div id="planList"></div></div></section>
 
       <section id="history" class="page hidden">
         <div class="panel">
@@ -582,6 +595,7 @@ function toggleAuthMode() {
   authMode = authMode === "login" ? "register" : "login";
 
   const registering = authMode === "register";
+  document.getElementById("nameFields").classList.toggle("hidden", !registering);
 
   document.getElementById("email").classList.toggle("hidden", !registering);
   document.getElementById("emailLabel").classList.toggle("hidden", !registering);
@@ -598,7 +612,21 @@ function toggleAuthMode() {
 }
 
 async function submitAuth() {
-  const username = document.getElementById("username").value.trim();
+  let username = document.getElementById("username").value.trim();
+  if (/^[+\d\s().-]+$/.test(username)) {
+    username = username.replace(/[\s().-]/g, "").replace(/^00/, "+");
+    const dial = document.getElementById("dial").value;
+    if (!username.startsWith("+") && dial) {
+      if (dial === "+33" || dial === "+32") username = username.replace(/^0/, "");
+      username = dial + username;
+    }
+  }
+  const first = document.getElementById("regFirst").value.trim();
+  const last = document.getElementById("regLast").value.trim();
+  if (authMode === "register" && (!first || !last || !/^\+\d{8,15}$/.test(username))) {
+    alert("Entrez prénom, nom et un numéro valide (choisissez aussi l'indicatif du pays).");
+    return;
+  }
   const password = document.getElementById("password").value;
   const email = document.getElementById("email").value.trim();
 
@@ -633,6 +661,9 @@ async function submitAuth() {
     });
 
     localStorage.setItem(TOKEN_KEY, result.access_token);
+    if (authMode === "register") {
+      await apiRequest("/api/profile", { method: "PUT", body: JSON.stringify({ first_name: first, last_name: last }) });
+    }
 
     await loadDataFromApi();
 
@@ -661,6 +692,8 @@ function logout() {
     treatments: []
   };
   document.getElementById("vitalForm").reset();
+  document.getElementById("analysis").textContent = "";
+  document.getElementById("planList").textContent = "";
   document.getElementById("profileForm").reset();
 
   document.getElementById("app").classList.add("hidden");
@@ -685,6 +718,7 @@ function showPage(id, button) {
     dashboard: "Tableau de bord",
     profile: "Mon profil",
     vitals: "Constantes",
+    vaccineplan: "Calendrier vaccinal",
     history: "Antécédents",
     vaccines: "Vaccinations",
     consultations: "Consultations",
@@ -753,10 +787,16 @@ async function loadDataFromApi() {
   ]);
   data.vitals = vitals;
 
+  document.getElementById("recordNumber").textContent = "Numéro de carnet : SP-" + String(profile.id).padStart(6, "0");
   data.profile = {
     firstName: profile.first_name || "",
     lastName: profile.last_name || "",
     birthDate: profile.birth_date || "",
+    sex: profile.sex || "",
+    birth_place: profile.birth_place || "",
+    district: profile.district || "",
+    chronic_diseases: profile.chronic_diseases || "",
+    country: profile.country || "",
     bloodGroup: profile.blood_group || "",
     allergies: profile.allergies || "",
     emergencyContact: profile.emergency_contact || "",
@@ -816,6 +856,11 @@ document.getElementById("profileForm").addEventListener("submit", async event =>
     first_name: values.firstName || null,
     last_name: values.lastName || null,
     birth_date: values.birthDate || null,
+    sex: values.sex || null,
+    birth_place: values.birth_place || null,
+    district: values.district || null,
+    chronic_diseases: values.chronic_diseases || null,
+    country: values.country || null,
     blood_group: values.bloodGroup || null,
     allergies: values.allergies || null,
     emergency_contact: values.emergencyContact || null,
@@ -834,6 +879,11 @@ document.getElementById("profileForm").addEventListener("submit", async event =>
       firstName: saved.first_name || "",
       lastName: saved.last_name || "",
       birthDate: saved.birth_date || "",
+      sex: saved.sex || "",
+      birth_place: saved.birth_place || "",
+      district: saved.district || "",
+      chronic_diseases: saved.chronic_diseases || "",
+      country: saved.country || "",
       bloodGroup: saved.blood_group || "",
       allergies: saved.allergies || "",
       emergencyContact: saved.emergency_contact || "",
@@ -1022,6 +1072,53 @@ function renderRecent() {
         </div>
       `).join("")
     : '<p class="muted">Aucune activité pour le moment.</p>';
+}
+
+// [âge en mois, vaccin]
+const PLAN = [[0,"BCG"],[0,"Polio oral 0"],[0,"Hépatite B (naissance)"],
+  ...[1,2,3].flatMap(n => [`Pentavalent ${n}`,`Polio oral ${n}`,`Pneumocoque ${n}`,`Rotavirus ${n}`].map(v => [n+1,v])),
+  [4,"Polio injectable 1"],[5,"Paludisme 1"],[6,"Paludisme 2"],[7,"Paludisme 3"],
+  [9,"Rougeole-rubéole 1"],[9,"Fièvre jaune"],[9,"Polio injectable 2"],
+  [15,"Rougeole-rubéole 2"],[15,"Méningite A"],[15,"Paludisme 4"],[108,"HPV (filles)"]];
+
+function renderPlan() {
+  const list = document.getElementById("planList");
+  const { birthDate, country } = data.profile || {};
+  if (!birthDate || !country) { list.textContent = "Renseignez la date de naissance et le pays dans Mon profil."; return; }
+  if (country.trim().toLowerCase() !== "burkina faso") { list.textContent = "Calendrier disponible uniquement pour le Burkina Faso pour le moment."; return; }
+  const age = (Date.now() - new Date(birthDate)) / 2629800000;
+  const done = new Set(data.vaccines.map(v => v.name || v.title));
+  const row = (name, status) => `<p><b>${name}</b> : ${done.has(name) ? "✅ Fait" :
+    `${status} <button type="button" onclick="markDone('${name}')">Déjà fait</button>`}</p>`;
+  let html = PLAN.filter(([m, n]) => age < 60 || (n.startsWith("HPV") && age < 180))
+    .map(([m, n]) => row(n, age >= m + 1 ? "⚠️ À rattraper" : age >= m ? "🔔 Maintenant" : `À venir (${m} mois)`)).join("");
+  if (age >= 180) html += "<h3>Adulte</h3>" + row("Tétanos-diphtérie", "Rappel conseillé tous les 10 ans : vérifiez votre carnet") +
+    "<p>Femme enceinte : le vaccin antitétanique se fait aux consultations prénatales.</p>";
+  html += "<h3>Voyage</h3><p>Fièvre jaune : certificat international exigé par de nombreux pays. Hajj ou Omra : vaccin contre la méningite ACWY exigé. Consultez un centre de vaccination au moins un mois avant le départ.</p>";
+  list.innerHTML = html;
+}
+
+async function markDone(name) {
+  const date = prompt("Date du vaccin (AAAA-MM-JJ) :");
+  if (!date) return;
+  try {
+    await apiRequest("/api/entries", { method: "POST", body: JSON.stringify({ category: "vaccines", title: name, date }) });
+    await loadDataFromApi(); refresh(); renderPlan();
+  } catch (error) { alert("Vérifiez la date. " + error.message); }
+}
+
+async function analyse(button) {
+  if (!confirm("Votre âge et vos dernières constantes (sans nom ni remarques) peuvent être envoyés à l'IA Groq, hors du Burkina Faso. Continuer ?")) return;
+  const box = document.getElementById("analysis");
+  button.disabled = true; box.textContent = "Analyse en cours…";
+  try {
+    const r = await apiRequest("/api/analysis", { method: "POST" });
+    const lines = r.alerts.map(a => (a.level === "urgent" ? "🔴 " : "🟠 ") + a.message);
+    if (!lines.length) lines.push(r.recent ? "Aucune alerte automatique sur les mesures récentes. Cela ne garantit pas que tout va bien." : "Aucune mesure de moins de 7 jours.");
+    lines.push("", r.ai ? "Commentaire de l'IA (peut se tromper) :\n" + r.ai : "Commentaire de l'IA indisponible.");
+    box.textContent = lines.join("\n");
+  } catch (error) { box.textContent = error.message; }
+  finally { button.disabled = false; }
 }
 
 const VITALS = [['temperature', 'Température (°C)'], ['weight', 'Poids (kg)'], ['height', 'Taille (cm)'], ['systolic', 'Tension systolique (mmHg)'], ['diastolic', 'Tension diastolique (mmHg)'], ['heart_rate', 'Pouls (bpm)'], ['spo2', 'Saturation O₂ (%)'], ['glucose', 'Glycémie (g/L)']];
