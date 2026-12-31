@@ -17,9 +17,7 @@
   --muted: #75869a;
 }
 
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
   margin: 0;
@@ -28,19 +26,10 @@ body {
   color: var(--text);
 }
 
-button, input, select, textarea {
-  font: inherit;
-}
+button, input, select, textarea { font: inherit; }
+button { cursor: pointer; }
 
-button {
-  cursor: pointer;
-}
-
-.hidden {
-  display: none !important;
-}
-
-/* Connexion */
+.hidden { display: none !important; }
 
 #loginScreen {
   min-height: 100vh;
@@ -67,14 +56,8 @@ button {
   margin-bottom: 10px;
 }
 
-.logo span {
-  color: var(--turquoise);
-}
-
-.login-card h2 {
-  text-align: center;
-  font-size: 19px;
-}
+.logo span { color: var(--turquoise); }
+.login-card h2 { text-align: center; font-size: 19px; }
 
 input, select, textarea {
   width: 100%;
@@ -92,25 +75,15 @@ button {
   font-weight: bold;
 }
 
-.primary {
-  background: var(--blue);
-  color: white;
+button:disabled {
+  opacity: .6;
+  cursor: not-allowed;
 }
 
-.primary:hover {
-  background: #1055ae;
-}
-
-.full {
-  width: 100%;
-}
-
-.muted {
-  color: var(--muted);
-  font-size: 12px;
-}
-
-/* Application */
+.primary { background: var(--blue); color: white; }
+.primary:hover { background: #1055ae; }
+.full { width: 100%; }
+.muted { color: var(--muted); font-size: 12px; }
 
 #app {
   display: flex;
@@ -125,9 +98,7 @@ button {
   flex-shrink: 0;
 }
 
-.sidebar .logo {
-  margin-bottom: 35px;
-}
+.sidebar .logo { margin-bottom: 35px; }
 
 .nav-button {
   display: block;
@@ -139,16 +110,12 @@ button {
   padding: 13px;
 }
 
-.nav-button:hover,
-.nav-button.active {
+.nav-button:hover, .nav-button.active {
   background: #edf5ff;
   color: var(--blue);
 }
 
-main {
-  flex: 1;
-  min-width: 0;
-}
+main { flex: 1; min-width: 0; }
 
 header {
   background: white;
@@ -157,12 +124,10 @@ header {
   justify-content: space-between;
   align-items: center;
   border-bottom: 1px solid #e4eaf1;
+  gap: 10px;
 }
 
-header h1 {
-  font-size: 21px;
-  margin: 0;
-}
+header h1 { font-size: 21px; margin: 0; }
 
 .content {
   padding: 30px;
@@ -170,14 +135,8 @@ header h1 {
   margin: auto;
 }
 
-.welcome {
-  margin-bottom: 25px;
-}
-
-.welcome h2 {
-  color: var(--dark);
-  margin-bottom: 5px;
-}
+.welcome { margin-bottom: 25px; }
+.welcome h2 { color: var(--dark); margin-bottom: 5px; }
 
 .cards {
   display: grid;
@@ -193,10 +152,7 @@ header h1 {
   border: 1px solid #e7edf4;
 }
 
-.card h3 {
-  font-size: 13px;
-  color: var(--muted);
-}
+.card h3 { font-size: 13px; color: var(--muted); }
 
 .number {
   font-size: 29px;
@@ -212,10 +168,7 @@ header h1 {
   border: 1px solid #e7edf4;
 }
 
-.panel h2 {
-  font-size: 17px;
-  margin-top: 0;
-}
+.panel h2 { font-size: 17px; margin-top: 0; }
 
 .section-title {
   display: flex;
@@ -234,31 +187,12 @@ header h1 {
   background: #fff;
 }
 
-.entry h3 {
-  margin: 0 0 8px;
-  font-size: 15px;
-}
+.entry h3 { margin: 0 0 8px; font-size: 15px; }
+.entry p { font-size: 13px; color: var(--muted); line-height: 1.5; }
 
-.entry p {
-  font-size: 13px;
-  color: var(--muted);
-  line-height: 1.5;
-}
-
-.entry-actions {
-  display: flex;
-  gap: 8px;
-}
-
-.danger {
-  background: #fff0f0;
-  color: #c33;
-}
-
-.secondary {
-  background: #eaf4ff;
-  color: var(--blue);
-}
+.entry-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.danger { background: #fff0f0; color: #c33; }
+.secondary { background: #eaf4ff; color: var(--blue); }
 
 .notice {
   background: #fff8e6;
@@ -276,10 +210,7 @@ header h1 {
   gap: 0 15px;
 }
 
-label {
-  font-size: 13px;
-  font-weight: bold;
-}
+label { font-size: 13px; font-weight: bold; }
 
 footer {
   text-align: center;
@@ -289,69 +220,48 @@ footer {
 }
 
 @media(max-width: 900px) {
-  .cards {
-    grid-template-columns: repeat(2, 1fr);
-  }
+  .cards { grid-template-columns: repeat(2, 1fr); }
 }
 
 @media(max-width: 650px) {
-  #app {
-    display: block;
-  }
-
+  #app { display: block; }
   .sidebar {
     width: 100%;
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     padding: 10px;
   }
-
   .sidebar .logo {
     grid-column: 1 / -1;
     margin: 10px;
   }
-
   .nav-button {
     font-size: 12px;
     padding: 10px 5px;
     text-align: center;
   }
-
-  header {
-    padding: 18px;
-  }
-
-  .content {
-    padding: 18px;
-  }
-
-  .form-grid {
-    grid-template-columns: 1fr;
-  }
+  header { padding: 18px; }
+  .content { padding: 18px; }
+  .form-grid { grid-template-columns: 1fr; }
 }
 </style>
 </head>
 
 <body>
 
-<!-- CONNEXION DE DÉMONSTRATION -->
-
 <section id="loginScreen">
   <div class="login-card">
     <div class="logo">SANTÉ<span>+</span></div>
     <h2>Votre carnet de santé numérique</h2>
+    <p class="muted">Connexion sécurisée à votre espace</p>
 
-    <p class="muted">
-      Connexion de démonstration
-    </p>
-
-    <label>Identifiant</label>
+    <label for="username">Identifiant</label>
     <input id="username" type="text" placeholder="Entrez votre identifiant">
 
-    <label id="emailLabel" class="hidden">E-mail (facultatif)</label>
+    <label id="emailLabel" class="hidden" for="email">E-mail (facultatif)</label>
     <input id="email" class="hidden" type="email" placeholder="Votre adresse e-mail">
 
-    <label>Mot de passe</label>
+    <label for="password">Mot de passe</label>
     <input id="password" type="password" placeholder="Entrez votre mot de passe">
 
     <button id="authButton" class="primary full" onclick="submitAuth()">
@@ -361,14 +271,10 @@ footer {
       Créer un compte
     </button>
 
-    <p id="authHint" class="muted">
-      Connectez-vous avec le compte créé pour votre démonstration.
-      Pour créer un compte, choisissez « Créer un compte ».
-    </p>
+    <p id="authHint" class="muted">Connectez-vous ou créez votre compte.</p>
+    <p id="serverState" class="muted"></p>
   </div>
 </section>
-
-<!-- APPLICATION -->
 
 <div id="app" class="hidden">
 
@@ -377,11 +283,11 @@ footer {
 
     <button class="nav-button active" onclick="showPage('dashboard',this)">▦ Tableau de bord</button>
     <button class="nav-button" onclick="showPage('profile',this)">◉ Mon profil</button>
+    <button class="nav-button" onclick="showPage('vitals',this)">♥ Constantes</button>
     <button class="nav-button" onclick="showPage('history',this)">▤ Antécédents</button>
     <button class="nav-button" onclick="showPage('vaccines',this)">✚ Vaccinations</button>
     <button class="nav-button" onclick="showPage('consultations',this)">▣ Consultations</button>
     <button class="nav-button" onclick="showPage('treatments',this)">♡ Traitements</button>
-
     <button class="nav-button" onclick="logout()">↪ Déconnexion</button>
   </aside>
 
@@ -393,12 +299,7 @@ footer {
 
     <div class="content">
 
-      <div class="notice">
-        Version de démonstration scolaire. Utilisez uniquement des données fictives.
-        Ce site ne constitue pas un dossier médical certifié.
-      </div>
-
-      <!-- TABLEAU DE BORD -->
+      <div class="notice">Les informations sont saisies par vous et ne remplacent pas un avis médical. En cas d'urgence, rendez-vous dans un centre de santé.</div>
 
       <section id="dashboard" class="page">
         <div class="welcome">
@@ -411,30 +312,27 @@ footer {
             <h3>Antécédents</h3>
             <div class="number" id="historyCount">0</div>
           </div>
-
           <div class="card">
             <h3>Vaccinations</h3>
             <div class="number" id="vaccineCount">0</div>
           </div>
-
           <div class="card">
             <h3>Consultations</h3>
             <div class="number" id="consultCount">0</div>
           </div>
-
           <div class="card">
             <h3>Traitements</h3>
             <div class="number" id="treatmentCount">0</div>
           </div>
         </div>
 
+        <div class="panel"><h2>Dernières constantes</h2><div id="lastVitals"></div></div>
+
         <div class="panel">
           <h2>Dernières activités</h2>
           <div id="recentActivity"></div>
         </div>
       </section>
-
-      <!-- PROFIL -->
 
       <section id="profile" class="page hidden">
         <div class="panel">
@@ -443,23 +341,23 @@ footer {
           <form id="profileForm">
             <div class="form-grid">
               <div>
-                <label>Prénom</label>
-                <input name="firstName" required>
+                <label for="firstName">Prénom</label>
+                <input id="firstName" name="firstName" required>
               </div>
 
               <div>
-                <label>Nom</label>
-                <input name="lastName" required>
+                <label for="lastName">Nom</label>
+                <input id="lastName" name="lastName" required>
               </div>
 
               <div>
-                <label>Date de naissance</label>
-                <input name="birthDate" type="date">
+                <label for="birthDate">Date de naissance</label>
+                <input id="birthDate" name="birthDate" type="date">
               </div>
 
               <div>
-                <label>Groupe sanguin (si connu)</label>
-                <select name="bloodGroup">
+                <label for="bloodGroup">Groupe sanguin (si connu)</label>
+                <select id="bloodGroup" name="bloodGroup">
                   <option value="">Non renseigné</option>
                   <option>A+</option><option>A-</option>
                   <option>B+</option><option>B-</option>
@@ -469,22 +367,42 @@ footer {
               </div>
 
               <div>
-                <label>Allergies fictives</label>
-                <textarea name="allergies"></textarea>
+                <label for="allergies">Allergies</label>
+                <textarea id="allergies" name="allergies"></textarea>
               </div>
 
               <div>
-                <label>Contact d'urgence fictif</label>
-                <input name="emergencyContact">
+                <label for="emergencyContactName">Nom du contact d'urgence</label>
+                <input id="emergencyContactName" name="emergencyContactName">
+              </div>
+
+              <div>
+                <label for="emergencyContactRelationship">Lien avec le contact</label>
+                <input id="emergencyContactRelationship" name="emergencyContactRelationship"
+                  placeholder="Exemple : parent">
+              </div>
+
+              <div>
+                <label for="emergencyContactPhone">Téléphone du contact</label>
+                <input id="emergencyContactPhone" name="emergencyContactPhone" type="tel">
               </div>
             </div>
 
+            <input type="hidden" name="emergencyContact">
             <button class="primary" type="submit">Enregistrer mon profil</button>
           </form>
         </div>
       </section>
 
-      <!-- ANTÉCÉDENTS -->
+      <section id="vitals" class="page hidden">
+        <div class="panel"><h2>Nouvelle mesure</h2>
+          <form id="vitalForm"><div class="form-grid">
+            <div><label>Date et heure</label><input name="measured_at" type="datetime-local" required></div><div><label>Température (°C)</label><input name="temperature" type="number" step="any" min="30" max="45"></div><div><label>Poids (kg)</label><input name="weight" type="number" step="any" min="0.5" max="400"></div><div><label>Taille (cm)</label><input name="height" type="number" step="any" min="30" max="260"></div><div><label>Tension systolique (mmHg)</label><input name="systolic" type="number" step="any" min="50" max="260"></div><div><label>Tension diastolique (mmHg)</label><input name="diastolic" type="number" step="any" min="30" max="180"></div><div><label>Pouls (bpm)</label><input name="heart_rate" type="number" step="any" min="25" max="250"></div><div><label>Saturation O₂ (%)</label><input name="spo2" type="number" step="any" min="50" max="100"></div><div><label>Glycémie (g/L)</label><input name="glucose" type="number" step="any" min="0.2" max="8"></div>
+            <div><label>Remarque</label><input name="notes" maxlength="500"></div>
+          </div><button class="primary" type="submit">Enregistrer la mesure</button></form>
+        </div>
+        <div class="panel"><h2>Historique</h2><div id="vitalsList"></div></div>
+      </section>
 
       <section id="history" class="page hidden">
         <div class="panel">
@@ -497,8 +415,6 @@ footer {
         </div>
       </section>
 
-      <!-- VACCINATIONS -->
-
       <section id="vaccines" class="page hidden">
         <div class="panel">
           <div class="section-title">
@@ -510,8 +426,6 @@ footer {
         </div>
       </section>
 
-      <!-- CONSULTATIONS -->
-
       <section id="consultations" class="page hidden">
         <div class="panel">
           <div class="section-title">
@@ -522,8 +436,6 @@ footer {
           <div id="consultationsList"></div>
         </div>
       </section>
-
-      <!-- TRAITEMENTS -->
 
       <section id="treatments" class="page hidden">
         <div class="panel">
@@ -539,12 +451,10 @@ footer {
     </div>
 
     <footer>
-      SANTÉ+ — Projet éducatif de carnet de santé numérique
+      SANTÉ+ — Votre carnet de santé numérique
     </footer>
   </main>
 </div>
-
-<!-- FORMULAIRE D'AJOUT -->
 
 <div id="formOverlay" class="hidden" style="
 position:fixed;inset:0;background:#10243b99;
@@ -564,6 +474,7 @@ display:grid;place-items:center;padding:15px;z-index:10">
 </div>
 
 <script>
+"use strict";
 
 const API_BASE_URL = "https://sante-plus-backend-wzps.onrender.com";
 const TOKEN_KEY = "santePlusAccessToken";
@@ -575,6 +486,7 @@ let data = {
   consultations: [],
   treatments: []
 };
+
 let currentCategory = "";
 let editingId = null;
 let authMode = "login";
@@ -583,36 +495,36 @@ const categories = {
   history: {
     title: "Antécédent",
     fields: [
-      ["title","Nom de l'antécédent","text"],
-      ["date","Date","date"],
-      ["description","Description","textarea"]
+      ["title", "Nom de l'antécédent", "text"],
+      ["date", "Date", "date"],
+      ["description", "Description", "textarea"]
     ]
   },
   vaccines: {
     title: "Vaccination",
     fields: [
-      ["name","Nom du vaccin","text"],
-      ["date","Date d'administration","date"],
-      ["nextDate","Prochaine date prévue","date"],
-      ["notes","Notes","textarea"]
+      ["name", "Nom du vaccin", "text"],
+      ["date", "Date d'administration", "date"],
+      ["nextDate", "Prochaine date prévue", "date"],
+      ["notes", "Notes", "textarea"]
     ]
   },
   consultations: {
     title: "Consultation",
     fields: [
-      ["professional","Professionnel de santé fictif","text"],
-      ["date","Date de consultation","date"],
-      ["reason","Motif","text"],
-      ["observations","Observations fictives","textarea"]
+      ["professional", "Professionnel de santé", "text"],
+      ["date", "Date de consultation", "date"],
+      ["reason", "Motif", "text"],
+      ["observations", "Observations", "textarea"]
     ]
   },
   treatments: {
     title: "Traitement",
     fields: [
-      ["name","Nom du médicament fictif","text"],
-      ["dosage","Posologie fictive","text"],
-      ["startDate","Date de début","date"],
-      ["endDate","Date de fin","date"]
+      ["name", "Nom du médicament", "text"],
+      ["dosage", "Posologie fictive", "text"],
+      ["startDate", "Date de début", "date"],
+      ["endDate", "Date de fin", "date"]
     ]
   }
 };
@@ -622,37 +534,61 @@ function getToken() {
 }
 
 async function apiRequest(path, options = {}) {
-  const headers = { "Content-Type": "application/json", ...(options.headers || {}) };
+  const headers = {
+    "Content-Type": "application/json",
+    ...(options.headers || {})
+  };
+
   const token = getToken();
   if (token) headers.Authorization = `Bearer ${token}`;
 
   let response;
+
   try {
     response = await fetch(`${API_BASE_URL}${path}`, {
       ...options,
       headers
     });
   } catch (error) {
-    throw new Error("Impossible de joindre le serveur. Vérifiez votre connexion et l'adresse de l'API.");
+    throw new Error(
+      "Impossible de joindre le serveur. Vérifiez votre connexion et l'adresse de l'API."
+    );
+  }
+
+  if (response.status === 401 && token) {
+    logout();
+    throw new Error("Session expirée, reconnectez-vous.");
   }
 
   if (response.status === 204) return null;
 
   const body = await response.json().catch(() => ({}));
+
   if (!response.ok) {
-    const detail = typeof body.detail === "string" ? body.detail : "Une erreur est survenue.";
+    const detail = typeof body.detail === "string"
+      ? body.detail
+      : "Une erreur est survenue.";
+
     throw new Error(detail);
   }
+
   return body;
 }
 
 function toggleAuthMode() {
   authMode = authMode === "login" ? "register" : "login";
+
   const registering = authMode === "register";
+
   document.getElementById("email").classList.toggle("hidden", !registering);
   document.getElementById("emailLabel").classList.toggle("hidden", !registering);
-  document.getElementById("authButton").textContent = registering ? "Créer mon compte" : "Se connecter";
-  document.getElementById("authToggle").textContent = registering ? "J'ai déjà un compte" : "Créer un compte";
+
+  document.getElementById("authButton").textContent =
+    registering ? "Créer mon compte" : "Se connecter";
+
+  document.getElementById("authToggle").textContent =
+    registering ? "J'ai déjà un compte" : "Créer un compte";
+
   document.getElementById("authHint").textContent = registering
     ? "Choisissez un identifiant et un mot de passe d'au moins 10 caractères."
     : "Connectez-vous avec votre identifiant et votre mot de passe.";
@@ -667,6 +603,7 @@ async function submitAuth() {
     alert("Veuillez saisir votre identifiant et votre mot de passe.");
     return;
   }
+
   if (authMode === "register" && password.length < 10) {
     alert("Le mot de passe doit contenir au moins 10 caractères.");
     return;
@@ -677,9 +614,15 @@ async function submitAuth() {
   button.textContent = "Connexion…";
 
   try {
-    const endpoint = authMode === "register" ? "/api/auth/register" : "/api/auth/login";
+    const endpoint = authMode === "register"
+      ? "/api/auth/register"
+      : "/api/auth/login";
+
     const payload = { username, password };
-    if (authMode === "register" && email) payload.email = email;
+
+    if (authMode === "register" && email) {
+      payload.email = email;
+    }
 
     const result = await apiRequest(endpoint, {
       method: "POST",
@@ -687,53 +630,80 @@ async function submitAuth() {
     });
 
     localStorage.setItem(TOKEN_KEY, result.access_token);
+
     await loadDataFromApi();
 
     document.getElementById("loginScreen").classList.add("hidden");
     document.getElementById("app").classList.remove("hidden");
+
     refresh();
   } catch (error) {
     alert(error.message);
   } finally {
     button.disabled = false;
-    button.textContent = authMode === "register" ? "Créer mon compte" : "Se connecter";
+    button.textContent = authMode === "register"
+      ? "Créer mon compte"
+      : "Se connecter";
   }
 }
 
 function logout() {
   localStorage.removeItem(TOKEN_KEY);
-  data = { profile: {}, history: [], vaccines: [], consultations: [], treatments: [] };
+
+  data = {
+    profile: {},
+    history: [],
+    vaccines: [],
+    consultations: [],
+    treatments: []
+  };
+  document.getElementById("vitalForm").reset();
+  document.getElementById("profileForm").reset();
+
   document.getElementById("app").classList.add("hidden");
   document.getElementById("loginScreen").classList.remove("hidden");
   document.getElementById("password").value = "";
 }
 
 function showPage(id, button) {
-  document.querySelectorAll(".page").forEach(p => p.classList.add("hidden"));
+  document.querySelectorAll(".page").forEach(page => {
+    page.classList.add("hidden");
+  });
+
   document.getElementById(id).classList.remove("hidden");
-  document.querySelectorAll(".nav-button").forEach(b => b.classList.remove("active"));
+
+  document.querySelectorAll(".nav-button").forEach(nav => {
+    nav.classList.remove("active");
+  });
+
   if (button) button.classList.add("active");
 
   const titles = {
-    dashboard:"Tableau de bord",
-    profile:"Mon profil",
-    history:"Antécédents",
-    vaccines:"Vaccinations",
-    consultations:"Consultations",
-    treatments:"Traitements"
+    dashboard: "Tableau de bord",
+    profile: "Mon profil",
+    vitals: "Constantes",
+    history: "Antécédents",
+    vaccines: "Vaccinations",
+    consultations: "Consultations",
+    treatments: "Traitements"
   };
-  document.getElementById("pageTitle").textContent = titles[id];
+
+  document.getElementById("pageTitle").textContent = titles[id] || "SANTÉ+";
   refresh();
 }
 
 function escapeHTML(value) {
   return String(value ?? "").replace(/[&<>"']/g, char => ({
-    "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
   })[char]);
 }
 
 function apiEntryToUi(entry) {
-  const item = {
+  return {
     id: entry.id,
     title: entry.title || "",
     name: entry.title || "",
@@ -748,12 +718,13 @@ function apiEntryToUi(entry) {
     startDate: entry.start_date || "",
     endDate: entry.end_date || ""
   };
-  return item;
 }
 
 function uiEntryToApi(category, entry) {
   const title = entry.title || entry.name || entry.reason ||
-    (category === "consultations" ? "Consultation" : categories[category].title);
+    (category === "consultations"
+      ? "Consultation"
+      : categories[category].title);
 
   return {
     category,
@@ -772,10 +743,12 @@ function uiEntryToApi(category, entry) {
 }
 
 async function loadDataFromApi() {
-  const [profile, entries] = await Promise.all([
+  const [profile, entries, vitals] = await Promise.all([
     apiRequest("/api/profile"),
-    apiRequest("/api/entries")
+    apiRequest("/api/entries"),
+    apiRequest("/api/vitals")
   ]);
+  data.vitals = vitals;
 
   data.profile = {
     firstName: profile.first_name || "",
@@ -783,7 +756,10 @@ async function loadDataFromApi() {
     birthDate: profile.birth_date || "",
     bloodGroup: profile.blood_group || "",
     allergies: profile.allergies || "",
-    emergencyContact: profile.emergency_contact || ""
+    emergencyContact: profile.emergency_contact || "",
+    emergencyContactName: profile.emergency_contact_name || "",
+    emergencyContactRelationship: profile.emergency_contact_relationship || "",
+    emergencyContactPhone: profile.emergency_contact_phone || ""
   };
 
   data.history = [];
@@ -792,7 +768,9 @@ async function loadDataFromApi() {
   data.treatments = [];
 
   entries.forEach(entry => {
-    if (data[entry.category]) data[entry.category].push(apiEntryToUi(entry));
+    if (data[entry.category]) {
+      data[entry.category].push(apiEntryToUi(entry));
+    }
   });
 }
 
@@ -803,31 +781,44 @@ function refresh() {
   document.getElementById("treatmentCount").textContent = data.treatments.length;
 
   const profile = data.profile;
-  const fullName = [profile.firstName, profile.lastName].filter(Boolean).join(" ");
-  document.getElementById("welcomeName").textContent = fullName || "Mon espace";
+  const fullName = [profile.firstName, profile.lastName]
+    .filter(Boolean)
+    .join(" ");
+
+  document.getElementById("welcomeName").textContent =
+    fullName || "Mon espace";
 
   renderAll();
   renderProfile();
   renderRecent();
+  renderVitals();
 }
 
 function renderProfile() {
   const form = document.getElementById("profileForm");
+
   Object.keys(data.profile).forEach(key => {
-    if (form.elements[key]) form.elements[key].value = data.profile[key] || "";
+    if (form.elements[key]) {
+      form.elements[key].value = data.profile[key] || "";
+    }
   });
 }
 
-document.getElementById("profileForm").addEventListener("submit", async e => {
-  e.preventDefault();
-  const values = Object.fromEntries(new FormData(e.target));
+document.getElementById("profileForm").addEventListener("submit", async event => {
+  event.preventDefault();
+
+  const values = Object.fromEntries(new FormData(event.target));
+
   const payload = {
     first_name: values.firstName || null,
     last_name: values.lastName || null,
     birth_date: values.birthDate || null,
     blood_group: values.bloodGroup || null,
     allergies: values.allergies || null,
-    emergency_contact: values.emergencyContact || null
+    emergency_contact: values.emergencyContact || null,
+    emergency_contact_name: values.emergencyContactName || null,
+    emergency_contact_relationship: values.emergencyContactRelationship || null,
+    emergency_contact_phone: values.emergencyContactPhone || null
   };
 
   try {
@@ -835,14 +826,19 @@ document.getElementById("profileForm").addEventListener("submit", async e => {
       method: "PUT",
       body: JSON.stringify(payload)
     });
+
     data.profile = {
       firstName: saved.first_name || "",
       lastName: saved.last_name || "",
       birthDate: saved.birth_date || "",
       bloodGroup: saved.blood_group || "",
       allergies: saved.allergies || "",
-      emergencyContact: saved.emergency_contact || ""
+      emergencyContact: saved.emergency_contact || "",
+      emergencyContactName: saved.emergency_contact_name || "",
+      emergencyContactRelationship: saved.emergency_contact_relationship || "",
+      emergencyContactPhone: saved.emergency_contact_phone || ""
     };
+
     refresh();
     alert("Profil enregistré sur le serveur.");
   } catch (error) {
@@ -851,20 +847,28 @@ document.getElementById("profileForm").addEventListener("submit", async e => {
 });
 
 function openForm(category, id = null) {
+  if (!categories[category]) return;
+
   currentCategory = category;
   editingId = id;
+
   const config = categories[category];
-  const existing = id ? data[category].find(x => x.id === id) : {};
+  const existing = id
+    ? data[category].find(item => item.id === id)
+    : {};
 
   document.getElementById("formTitle").textContent =
     (id ? "Modifier " : "Ajouter ") + config.title;
 
   document.getElementById("formFields").innerHTML =
-    config.fields.map(([key,label,type]) => {
+    config.fields.map(([key, label, type]) => {
       const value = escapeHTML(existing?.[key] || "");
-      const required = ["title", "name", "reason"].includes(key) ? "required" : "";
+      const required = ["title", "name", "reason"].includes(key)
+        ? "required"
+        : "";
+
       return `
-        <label>${label}</label>
+        <label>${escapeHTML(label)}</label>
         ${type === "textarea"
           ? `<textarea name="${key}">${value}</textarea>`
           : `<input name="${key}" type="${type}" value="${value}" ${required}>`}
@@ -876,12 +880,17 @@ function openForm(category, id = null) {
 
 function closeForm() {
   document.getElementById("formOverlay").classList.add("hidden");
+  document.getElementById("entryForm").reset();
   editingId = null;
+  currentCategory = "";
 }
 
-document.getElementById("entryForm").addEventListener("submit", async e => {
-  e.preventDefault();
-  const entry = Object.fromEntries(new FormData(e.target));
+document.getElementById("entryForm").addEventListener("submit", async event => {
+  event.preventDefault();
+
+  if (!currentCategory || !categories[currentCategory]) return;
+
+  const entry = Object.fromEntries(new FormData(event.target));
   const payload = uiEntryToApi(currentCategory, entry);
 
   try {
@@ -900,6 +909,7 @@ document.getElementById("entryForm").addEventListener("submit", async e => {
     await loadDataFromApi();
     closeForm();
     refresh();
+
     alert("Entrée enregistrée sur le serveur.");
   } catch (error) {
     alert(error.message);
@@ -908,8 +918,12 @@ document.getElementById("entryForm").addEventListener("submit", async e => {
 
 async function deleteEntry(category, id) {
   if (!confirm("Voulez-vous supprimer cette entrée ?")) return;
+
   try {
-    await apiRequest(`/api/entries/${id}`, { method: "DELETE" });
+    await apiRequest(`/api/entries/${id}`, {
+      method: "DELETE"
+    });
+
     await loadDataFromApi();
     refresh();
   } catch (error) {
@@ -920,14 +934,17 @@ async function deleteEntry(category, id) {
 function renderAll() {
   Object.keys(categories).forEach(category => {
     const container = document.getElementById(category + "List");
+
     container.innerHTML = data[category].length
       ? data[category].map(entry => {
           const config = categories[category];
-          const titleField = entry.title || entry.name || entry.reason || config.title;
+          const titleField = entry.title || entry.name ||
+            entry.reason || config.title;
+
           const details = config.fields
             .filter(([key]) => key !== "title" && key !== "name")
-            .map(([key,label]) => entry[key]
-              ? `<p><b>${label} :</b> ${escapeHTML(entry[key])}</p>`
+            .map(([key, label]) => entry[key]
+              ? `<p><b>${escapeHTML(label)} :</b> ${escapeHTML(entry[key])}</p>`
               : "")
             .join("");
 
@@ -936,8 +953,14 @@ function renderAll() {
               <h3>${escapeHTML(titleField)}</h3>
               ${details}
               <div class="entry-actions">
-                <button class="secondary" onclick="openForm('${category}',${entry.id})">Modifier</button>
-                <button class="danger" onclick="deleteEntry('${category}',${entry.id})">Supprimer</button>
+                <button class="secondary"
+                  onclick="openForm('${category}',${entry.id})">
+                  Modifier
+                </button>
+                <button class="danger"
+                  onclick="deleteEntry('${category}',${entry.id})">
+                  Supprimer
+                </button>
               </div>
             </article>
           `;
@@ -947,8 +970,11 @@ function renderAll() {
 }
 
 function searchEntries(category, query) {
+  if (!categories[category]) return;
+
   const container = document.getElementById(category + "List");
   const q = query.toLowerCase();
+
   const filtered = data[category].filter(entry =>
     Object.values(entry).join(" ").toLowerCase().includes(q)
   );
@@ -959,11 +985,17 @@ function searchEntries(category, query) {
           <h3>${escapeHTML(entry.title || entry.name || entry.reason || "Entrée")}</h3>
           <p>${escapeHTML(Object.entries(entry)
             .filter(([key]) => key !== "id")
-            .map(([key,value]) => value)
+            .map(([key, value]) => value)
             .join(" · "))}</p>
           <div class="entry-actions">
-            <button class="secondary" onclick="openForm('${category}',${entry.id})">Modifier</button>
-            <button class="danger" onclick="deleteEntry('${category}',${entry.id})">Supprimer</button>
+            <button class="secondary"
+              onclick="openForm('${category}',${entry.id})">
+              Modifier
+            </button>
+            <button class="danger"
+              onclick="deleteEntry('${category}',${entry.id})">
+              Supprimer
+            </button>
           </div>
         </article>
       `).join("")
@@ -972,21 +1004,81 @@ function searchEntries(category, query) {
 
 function renderRecent() {
   const all = [
-    ...data.vaccines.map(x => ({...x,type:"Vaccination"})),
-    ...data.consultations.map(x => ({...x,type:"Consultation"})),
-    ...data.treatments.map(x => ({...x,type:"Traitement"}))
-  ].slice(-5).reverse();
+    ...data.history.map(item => ({...item, name: item.title, type: "Antécédent"})),
+    ...data.vaccines.map(item => ({...item, type: "Vaccination"})),
+    ...data.consultations.map(item => ({...item, type: "Consultation"})),
+    ...data.treatments.map(item => ({...item, type: "Traitement"}))
+  ].sort((a, b) => b.id - a.id).slice(0, 5);
 
   document.getElementById("recentActivity").innerHTML = all.length
-    ? all.map(x => `
+    ? all.map(item => `
         <div class="entry">
-          <b>${escapeHTML(x.name || x.reason || x.type)}</b>
-          <p>${escapeHTML(x.type)} · ${escapeHTML(x.date || x.startDate || "Date non renseignée")}</p>
+          <b>${escapeHTML(item.name || item.reason || item.type)}</b>
+          <p>${escapeHTML(item.type)} ·
+          ${escapeHTML(item.date || item.startDate || "Date non renseignée")}</p>
         </div>
       `).join("")
     : '<p class="muted">Aucune activité pour le moment.</p>';
 }
 
+const VITALS = [['temperature', 'Température (°C)'], ['weight', 'Poids (kg)'], ['height', 'Taille (cm)'], ['systolic', 'Tension systolique (mmHg)'], ['diastolic', 'Tension diastolique (mmHg)'], ['heart_rate', 'Pouls (bpm)'], ['spo2', 'Saturation O₂ (%)'], ['glucose', 'Glycémie (g/L)']];
+
+function vitalHTML(v, all) {
+  const values = VITALS.filter(([k]) => v[k] != null)
+    .map(([k, label]) => `<p><b>${label} :</b> ${v[k]}</p>`).join("");
+  const height = v.height ?? all.find(x => x.height != null)?.height;
+  const bmi = v.weight && height
+    ? `<p><b>IMC :</b> ${(v.weight / (height / 100) ** 2).toFixed(1)}</p>` : "";
+  return `<article class="entry"><h3>${new Date(v.measured_at).toLocaleString("fr-FR")}</h3>
+    ${values}${bmi}${v.notes ? `<p>${escapeHTML(v.notes)}</p>` : ""}`;
+}
+
+function renderVitals() {
+  const all = data.vitals || [];
+  const empty = '<p class="muted">Aucune mesure enregistrée.</p>';
+  document.getElementById("vitalsList").innerHTML = all.map(v => vitalHTML(v, all) +
+    `<button class="danger" onclick="deleteVital(${v.id})">Supprimer</button></article>`).join("") || empty;
+  document.getElementById("lastVitals").innerHTML =
+    all.length ? vitalHTML(all[0], all) + "</article>" : empty;
+}
+
+async function deleteVital(id) {
+  if (!confirm("Supprimer cette mesure ?")) return;
+  try {
+    await apiRequest(`/api/vitals/${id}`, { method: "DELETE" });
+    await loadDataFromApi();
+    refresh();
+  } catch (error) { alert(error.message); }
+}
+
+document.getElementById("vitalForm").addEventListener("submit", async event => {
+  event.preventDefault();
+  const payload = Object.fromEntries([...new FormData(event.target)].filter(([, v]) => v !== ""));
+  const button = event.target.querySelector("button");
+  button.disabled = true;
+  try {
+    await apiRequest("/api/vitals", { method: "POST", body: JSON.stringify(payload) });
+    event.target.reset();
+    await loadDataFromApi();
+    refresh();
+  } catch (error) { alert(error.message); }
+  finally { button.disabled = false; }
+});
+
+// Réveille le serveur dès l'ouverture, puis restaure la session
+const state = document.getElementById("serverState");
+state.textContent = "Préparation du serveur…";
+fetch(`${API_BASE_URL}/health`)
+  .then(() => state.textContent = "")
+  .catch(() => state.textContent = "Serveur injoignable pour le moment.");
+if (getToken()) {
+  loadDataFromApi().then(() => {
+    document.getElementById("loginScreen").classList.add("hidden");
+    document.getElementById("app").classList.remove("hidden");
+    refresh();
+  }).catch(() => {});
+}
 </script>
+
 </body>
 </html>
