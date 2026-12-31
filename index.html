@@ -248,6 +248,14 @@ footer {
   .form-grid { grid-template-columns: 1fr; }
 }
 </style>
+<style>
+body { background: linear-gradient(160deg,#eaf3ff,#f7fbfa) fixed; }
+.panel, .entry { border-radius: 18px; box-shadow: 0 8px 24px rgba(23,105,210,.09); }
+input, select, textarea { border-radius: 12px; }
+button { border-radius: 12px; transition: transform .1s; }
+button:active { transform: scale(.97); }
+button.primary { background: linear-gradient(135deg,#1769d2,#0fa3a3); color: #fff; }
+</style>
 </head>
 
 <body>
@@ -289,6 +297,7 @@ footer {
     <button class="nav-button active" onclick="showPage('dashboard',this)">▦ Tableau de bord</button>
     <button class="nav-button" onclick="showPage('profile',this)">◉ Mon profil</button>
     <button class="nav-button" onclick="showPage('vitals',this)">♥ Constantes</button>
+    <button class="nav-button" onclick="showPage('documents',this); loadDocuments()">📎 Documents</button>
     <button class="nav-button" onclick="showPage('vaccineplan',this); renderPlan()">✚ Calendrier vaccinal</button>
     <button class="nav-button" onclick="showPage('history',this)">▤ Antécédents</button>
     <button class="nav-button" onclick="showPage('vaccines',this)">✚ Vaccinations</button>
@@ -420,6 +429,15 @@ footer {
       <section id="vaccineplan" class="page hidden"><div class="panel"><h2>Mon calendrier vaccinal</h2>
         <p class="muted">Repères pour le Burkina Faso, à confirmer au centre de santé : les âges peuvent changer.</p><div id="planList"></div></div></section>
 
+      <section id="documents" class="page hidden">
+        <div class="panel"><h2>Ajouter un document</h2>
+          <label>Titre</label><input id="docTitle" maxlength="150" placeholder="Ex. Analyse de sang, mars">
+          <label>Type</label><select id="docKind"><option>Analyse</option><option>Scanner / radio</option><option>Échographie</option><option>Ordonnance</option><option>Autre</option></select>
+          <label>Fichier (PDF, JPG, PNG, 4 Mo maximum)</label><input id="docFile" type="file" accept="application/pdf,image/jpeg,image/png">
+          <button class="primary" type="button" onclick="addDocument(this)">Envoyer</button></div>
+        <div class="panel"><h2>Mes documents</h2><div id="docView"></div><div id="docList"></div></div>
+      </section>
+
       <section id="history" class="page hidden">
         <div class="panel">
           <div class="section-title">
@@ -538,7 +556,7 @@ const categories = {
     title: "Traitement",
     fields: [
       ["name", "Nom du médicament", "text"],
-      ["dosage", "Posologie fictive", "text"],
+      ["dosage", "Posologie", "text"],
       ["startDate", "Date de début", "date"],
       ["endDate", "Date de fin", "date"]
     ]
@@ -692,6 +710,8 @@ function logout() {
     treatments: []
   };
   document.getElementById("vitalForm").reset();
+  document.getElementById("docList").textContent = "";
+  document.getElementById("docView").textContent = "";
   document.getElementById("analysis").textContent = "";
   document.getElementById("planList").textContent = "";
   document.getElementById("profileForm").reset();
@@ -718,6 +738,7 @@ function showPage(id, button) {
     dashboard: "Tableau de bord",
     profile: "Mon profil",
     vitals: "Constantes",
+    documents: "Documents",
     vaccineplan: "Calendrier vaccinal",
     history: "Antécédents",
     vaccines: "Vaccinations",
@@ -1119,6 +1140,60 @@ async function analyse(button) {
     box.textContent = lines.join("\n");
   } catch (error) { box.textContent = error.message; }
   finally { button.disabled = false; }
+}
+
+async function loadDocuments() {
+  const list = document.getElementById("docList");
+  try {
+    const docs = await apiRequest("/api/documents");
+    list.innerHTML = docs.map(d => `<article class="entry"><h3>${escapeHTML(d.title)}</h3>
+      <p>${escapeHTML(d.kind)} · ${new Date(d.created_at).toLocaleDateString("fr-FR")}</p>
+      <button class="primary" onclick="openDocument(${d.id})">Voir</button>
+      <button class="danger" onclick="deleteDocument(${d.id})">Supprimer</button></article>`).join("")
+      || '<p class="muted">Aucun document.</p>';
+  } catch (error) { list.textContent = error.message; }
+}
+
+async function addDocument(button) {
+  const file = document.getElementById("docFile").files[0];
+  const title = document.getElementById("docTitle").value.trim();
+  if (!file || !title) return alert("Mettez un titre et choisissez un fichier.");
+  if (file.size > 4000000) return alert("Fichier trop lourd (4 Mo maximum).");
+  button.disabled = true; button.textContent = "Envoi…";
+  try {
+    const content = await new Promise((ok, ko) => {
+      const reader = new FileReader();
+      reader.onload = () => ok(reader.result.split(",")[1]);
+      reader.onerror = ko;
+      reader.readAsDataURL(file);
+    });
+    await apiRequest("/api/documents", { method: "POST", body: JSON.stringify({ title, content, mime: file.type, kind: document.getElementById("docKind").value }) });
+    document.getElementById("docTitle").value = document.getElementById("docFile").value = "";
+    await loadDocuments();
+  } catch (error) { alert(error.message); }
+  finally { button.disabled = false; button.textContent = "Envoyer"; }
+}
+
+async function openDocument(id) {
+  const view = document.getElementById("docView");
+  view.textContent = "Chargement…";
+  try {
+    const d = await apiRequest(`/api/documents/${id}`);
+    const bytes = Uint8Array.from(atob(d.content), c => c.charCodeAt(0));
+    const url = URL.createObjectURL(new Blob([bytes], { type: d.mime }));
+    view.innerHTML = (d.mime.startsWith("image/") ? `<img src="${url}" alt="" style="max-width:100%">` : "") +
+      `<p><a href="${url}" target="_blank">Ouvrir : ${escapeHTML(d.title)}</a></p>`;
+    view.scrollIntoView();
+  } catch (error) { view.textContent = error.message; }
+}
+
+async function deleteDocument(id) {
+  if (!confirm("Supprimer ce document ?")) return;
+  try {
+    await apiRequest(`/api/documents/${id}`, { method: "DELETE" });
+    document.getElementById("docView").textContent = "";
+    await loadDocuments();
+  } catch (error) { alert(error.message); }
 }
 
 const VITALS = [['temperature', 'Température (°C)'], ['weight', 'Poids (kg)'], ['height', 'Taille (cm)'], ['systolic', 'Tension systolique (mmHg)'], ['diastolic', 'Tension diastolique (mmHg)'], ['heart_rate', 'Pouls (bpm)'], ['spo2', 'Saturation O₂ (%)'], ['glucose', 'Glycémie (g/L)']];
